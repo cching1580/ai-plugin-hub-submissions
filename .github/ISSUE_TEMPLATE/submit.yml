@@ -1,0 +1,37 @@
+name: 投稿插件 / Submit a plugin
+description: 推荐一个插件、技能或 MCP 服务器 / Suggest a plugin, skill or MCP server
+title: "[投稿/Submit] "
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: "这条内容是公开的。 / This issue is public."
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库链接 / GitHub repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: 支持的平台 / Supported platforms
+      options:
+        - label: Claude Code
+        - label: Codex
+        - label: Grok Build
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 你和它的关系 / Your relation to it
+      options:
+        - 作者或维护者 / Author or maintainer
+        - 使用者 / User
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 说明 / Notes
+      description: 它做什么,你在哪个平台试过 / What it does, and where you have tried it

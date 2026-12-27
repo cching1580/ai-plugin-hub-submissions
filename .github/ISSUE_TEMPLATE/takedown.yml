@@ -1,0 +1,32 @@
+name: 更正或下架 / Correction or removal
+description: 某条收录信息有误、有安全问题或应该下架 / A listing is wrong, unsafe or should be removed
+title: "[下架/Takedown] "
+labels: [takedown]
+body:
+  - type: markdown
+    attributes:
+      value: "这条内容是公开的。请不要写出漏洞利用细节或私人资料。 / This issue is public. Do not post exploit details or personal data."
+  - type: input
+    id: page
+    attributes:
+      label: 网站页面或仓库链接 / Listing page or repository URL
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 原因 / Reason
+      options:
+        - 信息有误 / Incorrect information
+        - 版权或许可证问题 / Copyright or license
+        - 安全风险 / Security risk
+        - 我是作者,要求下架 / I am the author and want it removed
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 详情 / Details
+    validations:
+      required: true
